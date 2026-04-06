@@ -40,9 +40,9 @@ const EMOJIS = ['🎵', '⛓️', '🎨', '🎶', '🌍']
 const BG_THUMBS = ['#1a1435','#0d1f14','#1f0d1a','#1f1a0d','#0d1a1f']
 
 const DEMO_EVENTS: EventoData[] = [
-  { enderecoContrato:'0x001', organizador:'0x0', nomeEvento:'Afrobeats Night',   dataEvento:BigInt(Math.floor(Date.now()/1000)+86400*30), precoTicket:BigInt('80000000000000000'),  maxTickets:500n, activo:true, totalVendidos:312n },
-  { enderecoContrato:'0x002', organizador:'0x0', nomeEvento:'ETH Luanda Summit', dataEvento:BigInt(Math.floor(Date.now()/1000)+86400*45), precoTicket:BigInt('50000000000000000'),  maxTickets:200n, activo:true, totalVendidos:87n  },
-  { enderecoContrato:'0x003', organizador:'0x0', nomeEvento:'Digital Art Fair',  dataEvento:BigInt(Math.floor(Date.now()/1000)+86400*60), precoTicket:BigInt('30000000000000000'),  maxTickets:300n, activo:true, totalVendidos:120n },
+  { enderecoContrato:'0x001', organizador:'0x0', nomeEvento:'Afrobeats Night',   dataEvento:BigInt(Math.floor(Date.now()/1000)+86400*30), precoTicket:BigInt('80000000000000000'),  maxTickets:BigInt(500), activo:true, totalVendidos:BigInt(312) },
+  { enderecoContrato:'0x002', organizador:'0x0', nomeEvento:'ETH Luanda Summit', dataEvento:BigInt(Math.floor(Date.now()/1000)+86400*45), precoTicket:BigInt('50000000000000000'),  maxTickets:BigInt(200), activo:true, totalVendidos:BigInt(87)  },
+  { enderecoContrato:'0x003', organizador:'0x0', nomeEvento:'Digital Art Fair',  dataEvento:BigInt(Math.floor(Date.now()/1000)+86400*60), precoTicket:BigInt('30000000000000000'),  maxTickets:BigInt(300), activo:true, totalVendidos:BigInt(120) },
 ]
 
 const CATEGORIAS = [
@@ -165,7 +165,7 @@ export default function Home() {
         for (let i=0;i<Number(total);i++) {
           const ev = await factory.detalhesEvento(i)
           if (!ev.activo) continue
-          let tv = 0n
+          let tv = BigInt(0)
           try { const tc = new Contract(ev.enderecoContrato, EVENT_TICKET_ABI, prov); tv = await tc.totalVendidos() } catch {}
           lista.push({ ...ev, totalVendidos: tv })
         }
@@ -186,7 +186,7 @@ export default function Home() {
         const mkt = new Contract(ADDRESSES.TicketMarketplace, MARKETPLACE_ABI, prov)
         const total = await mkt.totalListagens()
         const lista: Listagem[] = []
-        for (let i=1n; i<=BigInt(total); i++) {
+        for (let i=BigInt(1); i<=BigInt(total); i++) {
           const l = await mkt.detalhesListagem(i)
           if (l.activa) lista.push({ id:i, ...l })
         }

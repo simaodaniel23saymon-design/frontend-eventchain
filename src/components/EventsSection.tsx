@@ -16,9 +16,9 @@ const DEMO_EVENTS: EventData[] = [
     nomeEvento:       'Afrobeats Night',
     dataEvento:       BigInt(Math.floor(Date.now() / 1000) + 86400 * 30),
     precoTicket:      BigInt('80000000000000000'), // 0.08 ETH
-    maxTickets:       500n,
+    maxTickets:       BigInt(500),
     activo:           true,
-    totalVendidos:    312n,
+    totalVendidos:    BigInt(312),
   },
   {
     enderecoContrato: '0x0000000000000000000000000000000000000002',
@@ -26,9 +26,9 @@ const DEMO_EVENTS: EventData[] = [
     nomeEvento:       'ETH Luanda Summit',
     dataEvento:       BigInt(Math.floor(Date.now() / 1000) + 86400 * 45),
     precoTicket:      BigInt('50000000000000000'), // 0.05 ETH
-    maxTickets:       200n,
+    maxTickets:       BigInt(200),
     activo:           true,
-    totalVendidos:    87n,
+    totalVendidos:    BigInt(87),
   },
   {
     enderecoContrato: '0x0000000000000000000000000000000000000003',
@@ -36,9 +36,9 @@ const DEMO_EVENTS: EventData[] = [
     nomeEvento:       'Digital Art Fair',
     dataEvento:       BigInt(Math.floor(Date.now() / 1000) + 86400 * 60),
     precoTicket:      BigInt('30000000000000000'), // 0.03 ETH
-    maxTickets:       300n,
+    maxTickets:       BigInt(300),
     activo:           true,
-    totalVendidos:    120n,
+    totalVendidos:    BigInt(120),
   },
 ]
 
@@ -66,7 +66,7 @@ export default function EventsSection() {
         if (!ev.activo) continue
 
         // Busca total vendidos do contrato do evento
-        let totalVendidos = 0n
+        let totalVendidos = BigInt(0)
         try {
           const ticketContract = new Contract(ev.enderecoContrato, EVENT_TICKET_ABI, provider)
           totalVendidos = await ticketContract.totalVendidos()

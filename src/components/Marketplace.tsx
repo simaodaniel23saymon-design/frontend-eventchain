@@ -32,7 +32,7 @@ export default function Marketplace() {
       const total      = await marketplace.totalListagens()
 
       const lista: Listagem[] = []
-      for (let i = 1n; i <= BigInt(total); i++) {
+      for (let i = BigInt(1); i <= BigInt(total); i++) {
         const l = await marketplace.detalhesListagem(i)
         if (l.activa) lista.push({ id: i, ...l })
       }

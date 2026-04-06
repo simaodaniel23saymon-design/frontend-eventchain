@@ -46,7 +46,7 @@ export default function EventCard({ evento, index }: Props) {
   const dataStr  = new Date(Number(evento.dataEvento) * 1000).toLocaleDateString('pt-PT', {
     day: 'numeric', month: 'short', year: 'numeric',
   })
-  const vendidos   = Number(evento.totalVendidos ?? 0n)
+  const vendidos   = Number(evento.totalVendidos ?? BigInt(0))
   const maxTickets = Number(evento.maxTickets)
   const soldOut    = vendidos >= maxTickets
   const progresso  = maxTickets > 0 ? (vendidos / maxTickets) * 100 : 0
